@@ -1,0 +1,92 @@
+/* Reset globale per calcolare correttamente le larghezze */
+* {
+  box-sizing: border-box;
+}
+
+.navbar {
+  justify-content: space-between;
+  display: flex;
+  font-weight: bold;
+  span span { color: #ff4081; }
+}
+
+.spacer { flex: 1 1 auto; }
+
+.main-container {
+  display: flex;
+  flex-direction: row;
+  gap: 20px;
+  padding: 20px;
+  background-color: #f0f2f5;
+  
+  /* Blocca l'altezza alla finestra e impedisce lo scroll orizzontale */
+  height: calc(100vh - 64px); 
+  width: 100%;
+  max-width: 100vw;
+  overflow: hidden; 
+
+  @media (max-width: 1100px) {
+    flex-direction: column;
+    height: auto;
+    overflow-y: auto; // Su mobile lo scroll verticale è ammesso
+  }
+}
+
+// Sezione Sinistra: Form fissa
+.form-section {
+  flex: 0 0 380px; // Larghezza fissa per il form
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  overflow-y: auto; // Se il form è lungo, scorre solo lui internamente
+}
+
+.calc-card, .result-card {
+  width: 100%;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1) !important;
+}
+
+.calc-form {
+  display: flex;
+  flex-direction: column;
+  padding-top: 15px;
+  mat-form-field { width: 100%; margin-bottom: 5px; }
+}
+
+.result-card {
+  background-color: #e8eaf6;
+  color: #3f51b5;
+  font-weight: 500;
+  text-align: center;
+  p { margin: 0; padding: 10px; }
+}
+
+// Sezione Destra: Grafico flessibile
+.chart-section {
+  flex: 1;
+  min-width: 0; // FONDAMENTALE: impedisce al grafico di allargare il contenitore
+  display: flex;
+  height: 100%;
+}
+
+.chart-card {
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+}
+
+.chart-container {
+  flex: 1;
+  padding: 10px;
+  position: relative;
+  min-height: 0; // Permette al grafico di rimpicciolirsi se necessario
+}
+
+button[mat-raised-button] {
+  width: 100%;
+  padding: 10px;
+  font-weight: bold;
+}

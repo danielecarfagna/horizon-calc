@@ -1,0 +1,65 @@
+<mat-toolbar color="primary" class="navbar">
+  <span>Horizon<span>Calc</span></span>
+  <span class="spacer"></span>
+  <button mat-button (click)="logout()">Logout</button>
+</mat-toolbar>
+
+<div class="main-container">
+  
+  <div class="form-section">
+    <mat-card class="calc-card">
+      <mat-card-header>
+        <mat-card-title>I Tuoi Dati Finanzari</mat-card-title>
+        <mat-card-subtitle>Inserisci i parametri per la simulazione</mat-card-subtitle>
+      </mat-card-header>
+
+      <mat-card-content class="calc-form">
+        <mat-form-field appearance="outline">
+          <mat-label>Capitale Iniziale (€)</mat-label>
+          <input matInput type="number" [(ngModel)]="capitaleIniziale" placeholder="Es: 50000">
+          <mat-icon matSuffix>account_balance_wallet</mat-icon>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Spesa Stimata Mensile (€)</mat-label>
+          <input matInput type="number" [(ngModel)]="spesaMensile" placeholder="Es: 1200">
+          <mat-icon matSuffix>trending_down</mat-icon>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Durata Simulazione (Anni)</mat-label>
+          <input matInput type="number" [(ngModel)]="anniDurata" placeholder="Es: 15" min="1" max="50">
+          <mat-icon matSuffix>date_range</mat-icon>
+        </mat-form-field>
+      </mat-card-content>
+
+      <mat-card-actions align="end">
+        <button mat-raised-button color="accent" (click)="calcolaOrizzonte()">
+          PROIETTA ORIZZONTE
+        </button>
+      </mat-card-actions>
+    </mat-card>
+
+    <mat-card class="result-card" *ngIf="risultatoScritta">
+        <mat-card-content>
+            <p>{{ risultatoScritta }}</p>
+        </mat-card-content>
+    </mat-card>
+  </div>
+
+ <div class="chart-section">
+  <mat-card class="chart-card">
+    <mat-card-header>
+      <mat-card-title>Andamento del Capitale</mat-card-title>
+    </mat-card-header>
+    <mat-card-content class="chart-container">
+      <canvas baseChart
+        [data]="lineChartData"
+        [options]="lineChartOptions"
+        [type]="lineChartType">
+      </canvas>
+    </mat-card-content>
+  </mat-card>
+</div>
+
+</div>

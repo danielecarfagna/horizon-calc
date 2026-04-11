@@ -1,0 +1,29 @@
+# --- DIPENDENZE ---
+# Ignora node_modules in qualsiasi cartella (FE e BE)
+**/node_modules/
+**/.angular/
+
+# --- OUTPUT DI BUILD ---
+**/dist/
+**/browser/
+**/out-tsc/
+/bazel-out/
+
+# --- BACKEND SPECIFICO ---
+# Ignora il database SQLite e file temporanei
+backend/*.db
+backend/*.db-journal
+backend/*.log
+.env
+
+# --- IDE & SYSTEM ---
+.vscode/*
+!.vscode/settings.json
+.idea/
+.DS_Store
+Thumbs.db
+
+# --- TEST & CACHE ---
+**/coverage/
+/.sass-cache/
+npm-debug.log
